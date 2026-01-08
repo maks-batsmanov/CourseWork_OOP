@@ -1,6 +1,24 @@
+from abc import ABC, abstractmethod
+
 import json
 import os
 
+
+class AbstractFileWorker(ABC):
+    """Абстрактный метод для работы с файлами"""
+    pass
+
+    @abstractmethod
+    def save_vacancy(self, data):
+        pass
+
+    @abstractmethod
+    def delete_vacancy(self):
+        pass
+
+    @abstractmethod
+    def get_vacancy(self, criteria):
+        pass
 
 class JsonFileWorker:
     """
