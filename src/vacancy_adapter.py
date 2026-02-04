@@ -24,7 +24,7 @@ class VacancyAdapter:
             requirement=requirement
         )
 
-    def enumeration_vacancy(self, array_of_vacancies: list) -> list:
+    def enumeration_vacancy(self, array_of_vacancies: list) -> list['Vacancy']:
         """Перебирает вакансии и передает их в create_from_dict для создания объектов класса vacancy"""
         result = []
 
@@ -33,18 +33,3 @@ class VacancyAdapter:
             if vacancy is not None:
                 result.append(vacancy)
         return result
-
-
-if __name__ == '__main__':
-    test_vacancy = {
-        "name": "Python dev",
-        "alternate_url": "https://hh.ru/...",
-        "salary": {"from": 100000},
-        "snippet": {"requirement": "Django"}
-    }
-    va = VacancyAdapter
-    resultt = va.create_from_dict(test_vacancy)
-    print(resultt.name)
-    print(resultt.url)
-    print(resultt.salary)
-    print(resultt.requirement)
