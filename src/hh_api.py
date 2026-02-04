@@ -15,7 +15,7 @@ class AbstractAPI(ABC):
     def _connect(self):
         pass
 
-    def get_response(self, keyword, user_page):
+    def get_response(self, keyword: str, user_page: int):
         return self._get_response(keyword, user_page)
 
     @abstractmethod
@@ -23,6 +23,8 @@ class AbstractAPI(ABC):
         pass
 
     def get_vacancies(self, keyword, user_page):
+        if not self._connect():
+            return False
         return self._get_vacancies(keyword, user_page)
 
     @abstractmethod
@@ -40,7 +42,7 @@ class HeadHunterApi(AbstractAPI):
         self.__vacancies = []
         super().__init__()
 
-    def _connect(self):
+    def _connect(self) -> bool:
         """Метод проверяет, что API отвечает"""
         try:
             test_params = self.__params.copy()  # копируем параметры для теста
@@ -82,14 +84,3 @@ class HeadHunterApi(AbstractAPI):
             return self.__vacancies  # возвращаем список с вакансиями
         else:
             return []  # возвращаем пустой список, если api недоступен
-
-
-if __name__ == '__main__':
-
-    file_worker = JsonFileWorker()
-
-    hh = HeadHunterApi(file_worker)
-
-    res = hh.get_vacancies('пайтон')
-
-    hh.file_worker.save(res)
