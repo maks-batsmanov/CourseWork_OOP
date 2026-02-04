@@ -50,16 +50,3 @@ class Vacancy:
         salary_self = self.salary if self.salary is not None else 0
         salary_other = other.salary if other.salary is not None else 0
         return salary_self > salary_other
-
-
-if __name__ == '__main__':
-    vacancy1 = Vacancy(
-        "Водитель",
-        "https://api.hh.ru/vacancies/129224123?host=hh.ru",
-        50000,
-        "Стаж 20 лет"
-    )
-    print(f'name: {vacancy1.name}')
-    print(f'vacancy: {vacancy1.url}')
-    print(f'salary: {vacancy1.salary}')
-    print(f'requirement: {vacancy1.requirement}')
