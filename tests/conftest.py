@@ -1,4 +1,5 @@
 import pytest
+from src.fileworker import JsonFileWorker
 
 
 @pytest.fixture
@@ -45,3 +46,8 @@ def raw_vacancy_error():
             "name": "develop",
             "alternate_url": "http//headhunter.ru",
         }
+
+@pytest.fixture
+def worker(tmp_path, monkeypatch):
+    monkeypatch.setattr("src.fileworker.os.path.dirname", lambda _: str(tmp_path))
+    return JsonFileWorker("test.json")

@@ -30,11 +30,26 @@ class JsonFileWorker(AbstractFileWorker):
 
     def __init__(self, filename='vacancies.json'):
         self._filename = filename
+
         current_dir = os.path.dirname(__file__)
         project_root = os.path.dirname(current_dir)
-        self.filepath = os.path.join(project_root, 'data', filename)
+
+        data_dir = os.path.join(project_root, 'data')
+        self.filepath = os.path.join(data_dir, filename)
+
+        # Создает директорию, если ее нет
+        os.makedirs(data_dir, exist_ok=True)
+
+        # Создает файл, если его нет
+        if not os.path.exists(self.filepath):
+            with open(self.filepath, 'w', encoding='utf-8') as f:
+                json.dump([], f)  # создаём пустой список вакансий
 
     def _save(self, data) -> None:
+        """
+        Метод преобразует Python объект в JSON
+        и сохраняет в файл
+        """
         with open(self.filepath, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
 
@@ -121,21 +136,3 @@ class JsonFileWorker(AbstractFileWorker):
 
         deleted = len(vacancies) > len(result)  # проверка, если количество вакансий изменилось, вернет True
         return deleted
-
-
-if __name__ == '__main__':
-    vacancy1 = Vacancy(
-        "Водитель",
-        "https://api.hh.ru/vacancies/129224123?host=hh.ru",
-        50000,
-        "Стаж 20 лет"
-    )
-    print(f'name: {vacancy1.name}')
-    print(f'vacancy: {vacancy1.url}')
-    print(f'salary: {vacancy1.salary}')
-    print(f'requirement: {vacancy1.requirement}')
-
-    file_w = JsonFileWorker()
-    file_w.add_vacancy(vacancy1)
-    print(f'get vacancy {file_w.get_vacancy(keyword='водитель')}')
-    print(f'delete vacancy {file_w.delete_vacancy('https://api.hh.ru/vacancies/129224123?host=hh.ru')}')
