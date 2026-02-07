@@ -50,3 +50,12 @@ class Vacancy:
         salary_self = self.salary if self.salary is not None else 0
         salary_other = other.salary if other.salary is not None else 0
         return salary_self > salary_other
+
+    def __str__(self) -> str:
+        """Метод печатает данные о вакансии"""
+        return (
+        f"Имя вакансии: {self.name}\n"
+        f"URL вакансии: {self.url}\n"
+        f"Зарплата: {self.salary}\n"
+        f"Требования: {self.requirement}\n"
+        )
