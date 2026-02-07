@@ -57,7 +57,10 @@ class HeadHunterApi(AbstractAPI):
             return False
 
     def _get_response(self, keyword: str, user_page: int) -> Response:
-        """Метод делает запрос к API"""
+        """
+        Метод делает запрос к API.
+        Возвращает массив сырых данных от апи
+        """
         self.__params['text'] = keyword  # принимаем ключевое слово
         self.__params['page'] = user_page  # задаем кол-во страниц
         response = requests.get(self.__url, headers=self.__headers, params=self.__params)  # делаем запрос
