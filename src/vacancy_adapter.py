@@ -25,7 +25,11 @@ class VacancyAdapter:
         )
 
     def enumeration_vacancy(self, array_of_vacancies: list) -> list['Vacancy']:
-        """Перебирает вакансии и передает их в create_from_dict для создания объектов класса vacancy"""
+        """
+        Получает массив сырых данных от апи.
+        Перебирает вакансии и передает их в create_from_dict
+        для создания объектов класса vacancy
+        """
         result = []
 
         for raw in array_of_vacancies:
