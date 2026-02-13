@@ -1,6 +1,7 @@
 import re
+
+from src.auxiliary_functions import get_highest_salary, get_lowest_salary, sort_by_salary_asc, sort_by_salary_desc
 from src.fileworker import JsonFileWorker
-from src.auxiliary_functions import get_highest_salary, get_lowest_salary, sort_by_salary_desc, sort_by_salary_asc
 
 
 def main_menu() -> int:
@@ -43,17 +44,17 @@ def get_key_word() -> str:
 
 
 def get_user_salary() -> int:
-   """Запрашивает минимальную зарплату"""
-   while True:
-       print()
-       print("Введите минимальную желаемую зарплату для поиска вакансий")
-       print()
-       try:
-           user_input = int(input("Ввод: "))
-           if user_input > 0:
-               return user_input
-       except ValueError:
-           print("Введите число!")
+    """Запрашивает минимальную зарплату"""
+    while True:
+        print()
+        print("Введите минимальную желаемую зарплату для поиска вакансий")
+        print()
+        try:
+            user_input = int(input("Ввод: "))
+            if user_input > 0:
+                return user_input
+        except ValueError:
+            print("Введите число!")
 
 
 def get_top_n_vacancy() -> int:
@@ -70,7 +71,7 @@ def get_top_n_vacancy() -> int:
             print("Введите число!")
 
 
-def get_file_name() -> (str | None):
+def get_file_name() -> str | None:
     """Запрашивает имя файла"""
     print()
     print("Задать имя файла для хранения вакансий?")
@@ -87,7 +88,7 @@ def get_file_name() -> (str | None):
                 print("Введите имя файла на английском")
                 print()
                 user_name = input("Ввод: ").strip()
-                non_english_pattern = r'[^a-zA-Z0-9_\-\.]'  # находит НЕанглийские символы
+                non_english_pattern = r"[^a-zA-Z0-9_\-\.]"  # находит НЕанглийские символы
 
                 if re.search(non_english_pattern, user_name):
                     print("Ошибка ввода")
@@ -104,7 +105,7 @@ def get_list_for_delete(vacancies: list) -> list:
             "name": vacancy.name,
             "url": vacancy.url,
             "salary": vacancy.salary,
-            "requirement": vacancy.requirement
+            "requirement": vacancy.requirement,
         }
         result.append(new_dict)
 
@@ -132,7 +133,7 @@ def delete_manager(list_dicts: list, fileworker: JsonFileWorker) -> None:
                 print(f"Вакансия с номером {number} не найдена")
                 continue
 
-            result = fileworker.delete_vacancy(url)
+            result = fileworker.delete_vacancy(url=url)
             if result:
                 print("Вакансия успешно удалена")
             else:
@@ -184,29 +185,3 @@ def comparative_manager(list_vacancies: list) -> None:
 
         else:
             print("Ошибка. Выберите вариант из предложенных в меню")
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
