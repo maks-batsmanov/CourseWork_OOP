@@ -1,6 +1,7 @@
 import json
 import os
 from abc import ABC, abstractmethod
+from typing import Any
 
 from src.vacancy import Vacancy
 
@@ -10,15 +11,15 @@ class AbstractFileWorker(ABC):
     pass
 
     @abstractmethod
-    def add_vacancy(self, data):
+    def add_vacancy(self, data: Vacancy) -> bool:
         pass
 
     @abstractmethod
-    def get_vacancy(self, **criteria):
+    def get_vacancy(self, **criteria: Any) -> list:
         pass
 
     @abstractmethod
-    def delete_vacancy(self, **criteria):
+    def delete_vacancy(self, **criteria: Any) -> bool:
         pass
 
 
@@ -28,7 +29,7 @@ class JsonFileWorker(AbstractFileWorker):
     Если файла не существует, он будет создан. Имя файла по умолчанию vacancies.
     """
 
-    def __init__(self, filename='vacancies.json'):
+    def __init__(self, filename: str = 'vacancies.json') -> None:
         self._filename = filename
 
         current_dir = os.path.dirname(__file__)
@@ -45,7 +46,7 @@ class JsonFileWorker(AbstractFileWorker):
             with open(self.filepath, 'w', encoding='utf-8') as f:
                 json.dump([], f)  # создаём пустой список вакансий
 
-    def _save(self, data) -> None:
+    def _save(self, data: list) -> None:
         """
         Метод преобразует Python объект в JSON
         и сохраняет в файл
@@ -53,7 +54,7 @@ class JsonFileWorker(AbstractFileWorker):
         with open(self.filepath, 'w', encoding='utf-8') as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
 
-    def _load(self) -> list:
+    def _load(self) -> Any:
         """
         Проверяет, существует ли путь. Если нет - возвращает пустой список.
         Преобразует JSON в Python объект.
@@ -90,13 +91,13 @@ class JsonFileWorker(AbstractFileWorker):
         result = start_length < len(existing)  # если список вакансий стал больше, возвращаем True
         return result
 
-    def get_vacancy(
-            self,
-            keyword: str | None = None,
-            min_salary: int | None = None,
-            top_n: int | None = None
-    ) -> list:
+    def get_vacancy(self, **criteria: Any) -> list:
         """Метод принимает критерии (по умолчанию None) для поиска вакансий"""
+
+        keyword = criteria.get('keyword', '')
+        min_salary = criteria.get('min_salary')
+        top_n = criteria.get('top_n')
+
         vacancies = self._load()
         result = []
 
@@ -123,11 +124,13 @@ class JsonFileWorker(AbstractFileWorker):
 
         return result
 
-    def delete_vacancy(self, url: str) -> bool:
+    def delete_vacancy(self, **criteria: Any) -> bool:
         """
         Метод принимает url и удаляет такую вакансию из файла.
         Возвращает True если вакансия была удалена.
         """
+        url = criteria.get('url', '')
+
         vacancies = self._load()  # сохраняем вакансии в переменную
 
         # в result попадут только вакансии, где url не равен заданному
