@@ -1,5 +1,6 @@
 import pytest
 from src.fileworker import JsonFileWorker
+from src.vacancy import Vacancy
 
 
 @pytest.fixture
@@ -51,3 +52,19 @@ def raw_vacancy_error():
 def worker(tmp_path, monkeypatch):
     monkeypatch.setattr("src.fileworker.os.path.dirname", lambda _: str(tmp_path))
     return JsonFileWorker("test.json")
+
+@pytest.fixture
+def vacancies():
+    v1 = Vacancy("name_1", "http//1", 1000, "req_1")
+    v2 = Vacancy("name_2", "http//2", 2000, "req_2")
+    return [v1, v2]
+
+
+
+
+
+
+
+
+
+
