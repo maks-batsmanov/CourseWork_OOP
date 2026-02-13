@@ -1,45 +1,44 @@
 from abc import ABC, abstractmethod
+from typing import Any, List, cast
 
 import requests
-from requests import Response
-
-from src.fileworker import JsonFileWorker
 
 
 class AbstractAPI(ABC):
     """Абстрактный класс для работы с API сервисов вакансий"""
-    def __init__(self):
+    def __init__(self) -> None:
         pass
 
     @abstractmethod
-    def _connect(self):
+    def _connect(self) -> bool:
         pass
 
-    def get_response(self, keyword: str, user_page: int):
+    def get_response(self, keyword: str, user_page: int) -> Any:
         return self._get_response(keyword, user_page)
 
     @abstractmethod
-    def _get_response(self, keyword, user_page):
+    def _get_response(self, keyword: str, user_page: int) -> Any:
         pass
 
-    def get_vacancies(self, keyword, user_page):
+    def get_vacancies(self, keyword: str, user_page: int) -> Any:
         if not self._connect():
             return False
         return self._get_vacancies(keyword, user_page)
 
     @abstractmethod
-    def _get_vacancies(self, keyword, user_page):
+    def _get_vacancies(self, keyword: str, user_page: int) -> Any:
         pass
 
 
 class HeadHunterApi(AbstractAPI):
     """Класс для работы с API HeadHunter"""
 
-    def __init__(self):
+    def __init__(self) -> None:
+        """Конструктор класса"""
         self.__url = 'https://api.hh.ru/vacancies'
         self.__headers = {'User-Agent': 'HH-User-Agent'}
-        self.__params = {'text': '', 'page': 0, 'per_page': 100}
-        self.__vacancies = []
+        self.__params: dict[str, Any] = {'text': '', 'page': 0, 'per_page': 100}
+        self.__vacancies: list = []  # приватная переменная для хранения вакансий
         super().__init__()
 
     def _connect(self) -> bool:
@@ -56,7 +55,7 @@ class HeadHunterApi(AbstractAPI):
             print('Ошибка подключения')
             return False
 
-    def _get_response(self, keyword: str, user_page: int) -> Response:
+    def _get_response(self, keyword: str, user_page: int) -> Any:
         """
         Метод делает запрос к API.
         Возвращает массив сырых данных от апи
@@ -71,7 +70,7 @@ class HeadHunterApi(AbstractAPI):
         else:
             return response  # возвращаем response
 
-    def _get_vacancies(self, keyword: str, user_page: int) -> list:
+    def _get_vacancies(self, keyword: str, user_page: int) -> Any:  # на любой другой тип ругается mypy
         """
         Метод управляет кол-вом запросов к API.
         Получает вакансии
@@ -81,7 +80,9 @@ class HeadHunterApi(AbstractAPI):
         if self._connect():  # проверяем соединение
             while page < user_page:  # начинаем цикл пока не дойдем до страницы заданной пользователем
                 response = self._get_response(keyword, page)  # делаем запрос
-                vacancies = response.json()['items']  # записываем в переменную вакансии по ключу items
+                data = response.json()['items']  # записываем в переменную вакансии по ключу items
+                vacancies = cast(List[Any], data.get('items', []))  # Явно приводим к списку
+
                 page += 1  # добавляем одну страницу
                 self.__vacancies.extend(vacancies)  # добавляет новые вакансии в список с вакансиями
             return self.__vacancies  # возвращаем список с вакансиями
