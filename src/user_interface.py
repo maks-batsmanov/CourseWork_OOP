@@ -1,5 +1,6 @@
 import re
 from src.fileworker import JsonFileWorker
+from src.auxiliary_functions import get_highest_salary, get_lowest_salary, sort_by_salary_desc, sort_by_salary_asc
 
 
 def main_menu() -> int:
@@ -152,37 +153,39 @@ def comparative_manager(list_vacancies: list) -> None:
         print("Самая низкая зарплата в категории - 2")
         print("Сортировка вакансий по убыванию - 3")
         print("Сортировка вакансий по возрастанию - 4")
-        print("Прекратить сравнение - 0")
+        print("Выход - 0")
+
+        user_input = None
 
         try:  # ловим ошибку, если пользователь ввел не число
             user_input = int(input("Ввод: "))
-
-            if user_input == 1:
-                highest = max(list_vacancies)
-                print(highest)
-
-            elif user_input == 2:
-                lowest = min(list_vacancies)
-                print(lowest)
-
-            elif user_input == 3:
-                sorted_list = sorted(list_vacancies, reverse=True)
-                for vac in sorted_list:
-                    print(vac)
-
-            elif user_input == 4:
-                sorted_list = sorted(list_vacancies)
-                for vac in sorted_list:
-                    print(vac)
-
-            elif user_input == 0:
-                break
-
-            else:
-                print("Ошибка. Выберите вариант из предложенных в меню")
-
         except ValueError:
             print("Введите число!")
+            continue
+
+        if user_input == 0:
+            break
+
+        elif user_input == 1:
+            highest = get_highest_salary(list_vacancies)
+            print(highest if highest else "Нет данных")
+
+        elif user_input == 2:
+            lowest = get_lowest_salary(list_vacancies)
+            print(lowest if lowest else "Нет данных")
+
+        elif user_input == 3:
+            for vac in sort_by_salary_desc(list_vacancies):
+                print(vac)
+
+        elif user_input == 4:
+            for vac in sort_by_salary_asc(list_vacancies):
+                print(vac)
+
+        else:
+            print("Ошибка. Выберите вариант из предложенных в меню")
+
+
 
 
 
