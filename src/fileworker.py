@@ -1,7 +1,7 @@
 import json
 import os
 from abc import ABC, abstractmethod
-from typing import Any
+from typing import Any, Optional
 
 from src.vacancy import Vacancy
 
@@ -29,14 +29,15 @@ class JsonFileWorker(AbstractFileWorker):
     Если файла не существует, он будет создан. Имя файла по умолчанию vacancies.
     """
 
-    def __init__(self, filename: str = 'vacancies.json') -> None:
-        self._filename = filename
+    def __init__(self, filename: Optional[str] = None) -> None:
+        """Инициализация с опциональным именем файла"""
+        self.filename = filename or 'vacancies.json'
 
         current_dir = os.path.dirname(__file__)
         project_root = os.path.dirname(current_dir)
 
         data_dir = os.path.join(project_root, 'data')
-        self.filepath = os.path.join(data_dir, filename)
+        self.filepath = os.path.join(data_dir, self.filename)
 
         # Создает директорию, если ее нет
         os.makedirs(data_dir, exist_ok=True)
