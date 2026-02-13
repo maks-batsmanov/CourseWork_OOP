@@ -1,9 +1,8 @@
-from src.hh_api import HeadHunterApi
-from src.user_interface import get_user_query, get_user_page, get_key_word, get_top_n_vacancy, get_file_name, \
-    get_user_salary, main_menu, get_list_for_delete, delete_manager, comparative_manager
-from src.vacancy_adapter import VacancyAdapter
-from src.vacancy import Vacancy
 from src.fileworker import JsonFileWorker
+from src.hh_api import HeadHunterApi
+from src.user_interface import (comparative_manager, delete_manager, get_file_name, get_key_word, get_list_for_delete,
+                                get_top_n_vacancy, get_user_page, get_user_query, get_user_salary, main_menu)
+from src.vacancy_adapter import VacancyAdapter
 
 
 def main() -> None:
@@ -35,7 +34,7 @@ def main() -> None:
             user_salary = get_user_salary()  # запрашивает минимальную зарплату
             user_top_n = get_top_n_vacancy()  # запрашивает количество вакансий для топа
 
-            data = fileworker.get_vacancy(user_keyword, user_salary, user_top_n)
+            data = fileworker.get_vacancy(keyword=user_keyword, min_salary=user_salary, top_n=user_top_n)
             print(data)
 
         elif user_answer == 3:
@@ -43,7 +42,7 @@ def main() -> None:
             user_keyword = get_key_word()  # ключевое слово для выбора вакансий на удаление
 
             # помещаем в переменную вакансии по ключевому слову
-            list_vacancies = fileworker.get_vacancy(user_keyword)
+            list_vacancies = fileworker.get_vacancy(keyword=user_keyword)
             # получаем список словарей с id для удобства удаления
             list_with_dicts = get_list_for_delete(list_vacancies)
             # менеджер получает список для удаления и fileworker
@@ -53,7 +52,7 @@ def main() -> None:
             # ключевое слово для выбора вакансий
             user_keyword = get_key_word()
             # получаем список вакансий по ключевому слову
-            list_vacancies = fileworker.get_vacancy(user_keyword)
+            list_vacancies = fileworker.get_vacancy(keyword=user_keyword)
             # вызываем менеджер сравнения
             comparative_manager(list_vacancies)
 
@@ -65,20 +64,5 @@ def main() -> None:
             print("Ошибка. Выберите вариант из предложенных в меню")
 
 
-
-
-
-
-
-
-
-
 if __name__ == "__main__":
     main()
-
-
-
-
-
-
-
